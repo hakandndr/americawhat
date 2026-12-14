@@ -1,49 +1,49 @@
 {
-  "finishedAt": "2026-12-13T05:33:21.590Z",
+  "finishedAt": "2026-12-14T04:54:49.392Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1236,
-    "added": 7,
-    "excluded": 15,
-    "duplicate": 1183,
-    "lowScore": 31
+    "fetched": 1238,
+    "added": 9,
+    "excluded": 7,
+    "duplicate": 1187,
+    "lowScore": 35
   },
-  "pendingAfter": 360,
+  "pendingAfter": 369,
   "sources": [
     {
       "name": "Google News — Florida Man",
       "ok": true,
       "fetched": 100,
-      "added": 3,
-      "excluded": 5,
+      "added": 5,
+      "excluded": 2,
       "duplicate": 91,
-      "lowScore": 1
+      "lowScore": 2
     },
     {
       "name": "Google News — HOA & Housing",
       "ok": true,
       "fetched": 100,
-      "added": 2,
-      "excluded": 2,
-      "duplicate": 96,
+      "added": 0,
+      "excluded": 0,
+      "duplicate": 100,
       "lowScore": 0
     },
     {
       "name": "Google News — Bureaucracy",
       "ok": true,
       "fetched": 100,
-      "added": 0,
-      "excluded": 0,
-      "duplicate": 94,
-      "lowScore": 6
+      "added": 2,
+      "excluded": 1,
+      "duplicate": 95,
+      "lowScore": 2
     },
     {
       "name": "Google News — Only in America",
       "ok": true,
-      "fetched": 33,
+      "fetched": 35,
       "added": 0,
       "excluded": 0,
-      "duplicate": 33,
+      "duplicate": 35,
       "lowScore": 0
     },
     {
@@ -51,12 +51,21 @@
       "ok": true,
       "fetched": 78,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 77,
+      "excluded": 2,
+      "duplicate": 76,
       "lowScore": 0
     },
     {
       "name": "Google News — Weird",
+      "ok": true,
+      "fetched": 100,
+      "added": 0,
+      "excluded": 0,
+      "duplicate": 100,
+      "lowScore": 0
+    },
+    {
+      "name": "Google News — Fine Print",
       "ok": true,
       "fetched": 100,
       "added": 1,
@@ -65,21 +74,12 @@
       "lowScore": 0
     },
     {
-      "name": "Google News — Fine Print",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
-      "lowScore": 0
-    },
-    {
       "name": "Google News — Bans & Ordinances",
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
+      "excluded": 0,
+      "duplicate": 100,
       "lowScore": 0
     },
     {
@@ -96,18 +96,18 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 97,
-      "lowScore": 2
+      "excluded": 0,
+      "duplicate": 92,
+      "lowScore": 8
     },
     {
       "name": "Google News — Only-in-America Oddities",
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 2,
-      "duplicate": 82,
-      "lowScore": 16
+      "excluded": 0,
+      "duplicate": 83,
+      "lowScore": 17
     },
     {
       "name": "Google News — Absurd Fines",
@@ -124,8 +124,8 @@
       "fetched": 100,
       "added": 1,
       "excluded": 1,
-      "duplicate": 94,
-      "lowScore": 4
+      "duplicate": 92,
+      "lowScore": 6
     },
     {
       "name": "Google News — Odd Thefts",
@@ -133,8 +133,8 @@
       "fetched": 100,
       "added": 0,
       "excluded": 0,
-      "duplicate": 98,
-      "lowScore": 2
+      "duplicate": 100,
+      "lowScore": 0
     }
   ]
 }
