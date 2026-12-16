@@ -1,49 +1,49 @@
 {
-  "finishedAt": "2026-12-16T06:56:28.774Z",
+  "finishedAt": "2026-12-16T22:07:53.291Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1236,
-    "added": 21,
-    "excluded": 24,
-    "duplicate": 1115,
-    "lowScore": 76
+    "fetched": 1238,
+    "added": 20,
+    "excluded": 25,
+    "duplicate": 1121,
+    "lowScore": 72
   },
-  "pendingAfter": 404,
+  "pendingAfter": 424,
   "sources": [
     {
       "name": "Google News — Florida Man",
       "ok": true,
       "fetched": 100,
-      "added": 10,
-      "excluded": 4,
-      "duplicate": 83,
-      "lowScore": 3
+      "added": 9,
+      "excluded": 5,
+      "duplicate": 81,
+      "lowScore": 5
     },
     {
       "name": "Google News — HOA & Housing",
       "ok": true,
       "fetched": 100,
-      "added": 2,
-      "excluded": 0,
-      "duplicate": 96,
-      "lowScore": 2
+      "added": 1,
+      "excluded": 1,
+      "duplicate": 98,
+      "lowScore": 0
     },
     {
       "name": "Google News — Bureaucracy",
       "ok": true,
       "fetched": 100,
-      "added": 6,
-      "excluded": 0,
-      "duplicate": 75,
+      "added": 3,
+      "excluded": 1,
+      "duplicate": 77,
       "lowScore": 19
     },
     {
       "name": "Google News — Only in America",
       "ok": true,
-      "fetched": 33,
+      "fetched": 35,
       "added": 0,
       "excluded": 0,
-      "duplicate": 33,
+      "duplicate": 35,
       "lowScore": 0
     },
     {
@@ -60,66 +60,21 @@
       "ok": true,
       "fetched": 100,
       "added": 2,
-      "excluded": 2,
-      "duplicate": 96,
+      "excluded": 1,
+      "duplicate": 97,
       "lowScore": 0
     },
     {
       "name": "Google News — Fine Print",
       "ok": true,
       "fetched": 100,
-      "added": 0,
-      "excluded": 0,
-      "duplicate": 100,
-      "lowScore": 0
-    },
-    {
-      "name": "Google News — Bans & Ordinances",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
+      "added": 2,
       "excluded": 1,
-      "duplicate": 99,
-      "lowScore": 0
-    },
-    {
-      "name": "UPI Odd News",
-      "ok": true,
-      "fetched": 25,
-      "added": 1,
-      "excluded": 0,
-      "duplicate": 19,
-      "lowScore": 5
-    },
-    {
-      "name": "Google News — American Chains",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
-      "excluded": 7,
-      "duplicate": 88,
-      "lowScore": 5
-    },
-    {
-      "name": "Google News — Only-in-America Oddities",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
-      "excluded": 4,
-      "duplicate": 58,
-      "lowScore": 38
-    },
-    {
-      "name": "Google News — Absurd Fines",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
-      "excluded": 3,
       "duplicate": 97,
       "lowScore": 0
     },
     {
-      "name": "Google News — Neighbor Feuds",
+      "name": "Google News — Bans & Ordinances",
       "ok": true,
       "fetched": 100,
       "added": 0,
@@ -128,13 +83,58 @@
       "lowScore": 0
     },
     {
+      "name": "UPI Odd News",
+      "ok": true,
+      "fetched": 25,
+      "added": 0,
+      "excluded": 0,
+      "duplicate": 19,
+      "lowScore": 6
+    },
+    {
+      "name": "Google News — American Chains",
+      "ok": true,
+      "fetched": 100,
+      "added": 0,
+      "excluded": 2,
+      "duplicate": 87,
+      "lowScore": 11
+    },
+    {
+      "name": "Google News — Only-in-America Oddities",
+      "ok": true,
+      "fetched": 100,
+      "added": 0,
+      "excluded": 3,
+      "duplicate": 69,
+      "lowScore": 28
+    },
+    {
+      "name": "Google News — Absurd Fines",
+      "ok": true,
+      "fetched": 100,
+      "added": 2,
+      "excluded": 5,
+      "duplicate": 93,
+      "lowScore": 0
+    },
+    {
+      "name": "Google News — Neighbor Feuds",
+      "ok": true,
+      "fetched": 100,
+      "added": 1,
+      "excluded": 1,
+      "duplicate": 96,
+      "lowScore": 2
+    },
+    {
       "name": "Google News — Odd Thefts",
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 0,
-      "duplicate": 96,
-      "lowScore": 4
+      "excluded": 2,
+      "duplicate": 97,
+      "lowScore": 1
     }
   ]
 }
