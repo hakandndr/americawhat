@@ -1,139 +1,139 @@
 {
-  "finishedAt": "2026-12-18T07:56:36.762Z",
+  "finishedAt": "2026-12-18T18:50:30.929Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1234,
-    "added": 12,
-    "excluded": 18,
-    "duplicate": 1183,
-    "lowScore": 21
+    "fetched": 25,
+    "added": 1,
+    "excluded": 0,
+    "duplicate": 19,
+    "lowScore": 5
   },
-  "pendingAfter": 459,
+  "pendingAfter": 460,
   "sources": [
     {
       "name": "Google News — Florida Man",
-      "ok": true,
-      "fetched": 100,
-      "added": 11,
-      "excluded": 10,
-      "duplicate": 74,
-      "lowScore": 5
+      "ok": false,
+      "fetched": 0,
+      "added": 0,
+      "excluded": 0,
+      "duplicate": 0,
+      "lowScore": 0
     },
     {
       "name": "Google News — HOA & Housing",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 99,
-      "lowScore": 1
+      "duplicate": 0,
+      "lowScore": 0
     },
     {
       "name": "Google News — Bureaucracy",
-      "ok": true,
-      "fetched": 100,
-      "added": 1,
+      "ok": false,
+      "fetched": 0,
+      "added": 0,
       "excluded": 0,
-      "duplicate": 92,
-      "lowScore": 7
+      "duplicate": 0,
+      "lowScore": 0
     },
     {
       "name": "Google News — Only in America",
-      "ok": true,
-      "fetched": 30,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 30,
+      "duplicate": 0,
       "lowScore": 0
     },
     {
       "name": "Google News — Food Crime",
-      "ok": true,
-      "fetched": 79,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 79,
+      "duplicate": 0,
       "lowScore": 0
     },
     {
       "name": "Google News — Weird",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
-      "excluded": 3,
-      "duplicate": 97,
+      "excluded": 0,
+      "duplicate": 0,
       "lowScore": 0
     },
     {
       "name": "Google News — Fine Print",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 100,
+      "duplicate": 0,
       "lowScore": 0
     },
     {
       "name": "Google News — Bans & Ordinances",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
+      "excluded": 0,
+      "duplicate": 0,
       "lowScore": 0
     },
     {
       "name": "UPI Odd News",
       "ok": true,
       "fetched": 25,
-      "added": 0,
+      "added": 1,
       "excluded": 0,
-      "duplicate": 25,
-      "lowScore": 0
+      "duplicate": 19,
+      "lowScore": 5
     },
     {
       "name": "Google News — American Chains",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
-      "excluded": 3,
-      "duplicate": 94,
-      "lowScore": 3
+      "excluded": 0,
+      "duplicate": 0,
+      "lowScore": 0
     },
     {
       "name": "Google News — Only-in-America Oddities",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 96,
-      "lowScore": 4
+      "duplicate": 0,
+      "lowScore": 0
     },
     {
       "name": "Google News — Absurd Fines",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
+      "excluded": 0,
+      "duplicate": 0,
       "lowScore": 0
     },
     {
       "name": "Google News — Neighbor Feuds",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 99,
-      "lowScore": 1
+      "duplicate": 0,
+      "lowScore": 0
     },
     {
       "name": "Google News — Odd Thefts",
-      "ok": true,
-      "fetched": 100,
+      "ok": false,
+      "fetched": 0,
       "added": 0,
       "excluded": 0,
-      "duplicate": 100,
+      "duplicate": 0,
       "lowScore": 0
     }
   ]
