@@ -1,14 +1,14 @@
 {
-  "finishedAt": "2026-12-25T00:00:16.943Z",
+  "finishedAt": "2026-12-25T08:49:40.468Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1239,
-    "added": 0,
-    "excluded": 5,
-    "duplicate": 1228,
-    "lowScore": 6
+    "fetched": 1237,
+    "added": 1,
+    "excluded": 2,
+    "duplicate": 1227,
+    "lowScore": 7
   },
-  "pendingAfter": 561,
+  "pendingAfter": 562,
   "sources": [
     {
       "name": "Google News — Florida Man",
@@ -16,11 +16,20 @@
       "fetched": 100,
       "added": 0,
       "excluded": 1,
+      "duplicate": 97,
+      "lowScore": 2
+    },
+    {
+      "name": "Google News — HOA & Housing",
+      "ok": true,
+      "fetched": 100,
+      "added": 1,
+      "excluded": 0,
       "duplicate": 98,
       "lowScore": 1
     },
     {
-      "name": "Google News — HOA & Housing",
+      "name": "Google News — Bureaucracy",
       "ok": true,
       "fetched": 100,
       "added": 0,
@@ -29,21 +38,12 @@
       "lowScore": 0
     },
     {
-      "name": "Google News — Bureaucracy",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
-      "excluded": 0,
-      "duplicate": 98,
-      "lowScore": 2
-    },
-    {
       "name": "Google News — Only in America",
       "ok": true,
-      "fetched": 35,
+      "fetched": 33,
       "added": 0,
       "excluded": 0,
-      "duplicate": 35,
+      "duplicate": 33,
       "lowScore": 0
     },
     {
@@ -60,8 +60,8 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 2,
-      "duplicate": 98,
+      "excluded": 0,
+      "duplicate": 100,
       "lowScore": 0
     },
     {
@@ -96,8 +96,8 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 98,
+      "excluded": 0,
+      "duplicate": 99,
       "lowScore": 1
     },
     {
@@ -106,8 +106,8 @@
       "fetched": 100,
       "added": 0,
       "excluded": 0,
-      "duplicate": 99,
-      "lowScore": 1
+      "duplicate": 98,
+      "lowScore": 2
     },
     {
       "name": "Google News — Absurd Fines",
