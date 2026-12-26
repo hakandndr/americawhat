@@ -1,23 +1,23 @@
 {
-  "finishedAt": "2026-12-25T23:49:27.804Z",
+  "finishedAt": "2026-12-26T08:27:08.056Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1237,
+    "fetched": 1240,
     "added": 4,
-    "excluded": 5,
-    "duplicate": 1206,
-    "lowScore": 22
+    "excluded": 71,
+    "duplicate": 1158,
+    "lowScore": 7
   },
-  "pendingAfter": 566,
+  "pendingAfter": 570,
   "sources": [
     {
       "name": "Google News — Florida Man",
       "ok": true,
       "fetched": 100,
-      "added": 3,
+      "added": 1,
       "excluded": 0,
-      "duplicate": 96,
-      "lowScore": 1
+      "duplicate": 99,
+      "lowScore": 0
     },
     {
       "name": "Google News — HOA & Housing",
@@ -25,25 +25,25 @@
       "fetched": 100,
       "added": 0,
       "excluded": 0,
-      "duplicate": 99,
-      "lowScore": 1
+      "duplicate": 100,
+      "lowScore": 0
     },
     {
       "name": "Google News — Bureaucracy",
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
+      "excluded": 0,
+      "duplicate": 100,
       "lowScore": 0
     },
     {
       "name": "Google News — Only in America",
       "ok": true,
-      "fetched": 34,
+      "fetched": 37,
       "added": 0,
       "excluded": 0,
-      "duplicate": 34,
+      "duplicate": 37,
       "lowScore": 0
     },
     {
@@ -51,8 +51,8 @@
       "ok": true,
       "fetched": 78,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 77,
+      "excluded": 0,
+      "duplicate": 78,
       "lowScore": 0
     },
     {
@@ -69,18 +69,18 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
+      "excluded": 0,
+      "duplicate": 100,
       "lowScore": 0
     },
     {
       "name": "Google News — Bans & Ordinances",
       "ok": true,
       "fetched": 100,
-      "added": 0,
-      "excluded": 0,
-      "duplicate": 100,
-      "lowScore": 0
+      "added": 3,
+      "excluded": 66,
+      "duplicate": 28,
+      "lowScore": 3
     },
     {
       "name": "UPI Odd News",
@@ -96,18 +96,18 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 96,
-      "lowScore": 3
+      "excluded": 2,
+      "duplicate": 98,
+      "lowScore": 0
     },
     {
       "name": "Google News — Only-in-America Oddities",
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 0,
-      "duplicate": 86,
-      "lowScore": 14
+      "excluded": 2,
+      "duplicate": 97,
+      "lowScore": 1
     },
     {
       "name": "Google News — Absurd Fines",
@@ -122,9 +122,9 @@
       "name": "Google News — Neighbor Feuds",
       "ok": true,
       "fetched": 100,
-      "added": 1,
+      "added": 0,
       "excluded": 0,
-      "duplicate": 97,
+      "duplicate": 98,
       "lowScore": 2
     },
     {
