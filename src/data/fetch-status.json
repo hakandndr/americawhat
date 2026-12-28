@@ -1,35 +1,26 @@
 {
-  "finishedAt": "2026-12-27T23:37:35.410Z",
+  "finishedAt": "2026-12-28T09:35:34.146Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1240,
-    "added": 0,
-    "excluded": 5,
-    "duplicate": 1229,
-    "lowScore": 6
+    "fetched": 1238,
+    "added": 1,
+    "excluded": 7,
+    "duplicate": 1225,
+    "lowScore": 5
   },
-  "pendingAfter": 575,
+  "pendingAfter": 576,
   "sources": [
     {
       "name": "Google News — Florida Man",
       "ok": true,
       "fetched": 100,
-      "added": 0,
+      "added": 1,
       "excluded": 2,
       "duplicate": 97,
-      "lowScore": 1
-    },
-    {
-      "name": "Google News — HOA & Housing",
-      "ok": true,
-      "fetched": 100,
-      "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
       "lowScore": 0
     },
     {
-      "name": "Google News — Bureaucracy",
+      "name": "Google News — HOA & Housing",
       "ok": true,
       "fetched": 100,
       "added": 0,
@@ -38,12 +29,21 @@
       "lowScore": 0
     },
     {
-      "name": "Google News — Only in America",
+      "name": "Google News — Bureaucracy",
       "ok": true,
-      "fetched": 37,
+      "fetched": 100,
       "added": 0,
       "excluded": 0,
-      "duplicate": 37,
+      "duplicate": 99,
+      "lowScore": 1
+    },
+    {
+      "name": "Google News — Only in America",
+      "ok": true,
+      "fetched": 35,
+      "added": 0,
+      "excluded": 1,
+      "duplicate": 34,
       "lowScore": 0
     },
     {
@@ -114,8 +114,8 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 0,
-      "duplicate": 100,
+      "excluded": 2,
+      "duplicate": 98,
       "lowScore": 0
     },
     {
@@ -133,8 +133,8 @@
       "fetched": 100,
       "added": 0,
       "excluded": 0,
-      "duplicate": 99,
-      "lowScore": 1
+      "duplicate": 100,
+      "lowScore": 0
     }
   ]
 }
