@@ -49,9 +49,18 @@ trigger combination.
 3. Record the versions serving now (rollback targets).
 4. `versions upload <frozen bundle> --no-bundle` for Web and Boss (tag = short
    SHA, `RELEASE_ID` = full SHA; secrets inherited).
-5. Serve Web, read-only smoke test, serve Boss, anonymous Boss → Access 302.
+5. Serve Web, wait for the release (below), read-only smoke test, serve Boss,
+   anonymous Boss → Access 302.
 6. Any failure after activation rolls both Workers back. The job summary lists
-   previous and new version ids.
+   previous and new version ids and the expiry date of the CI token.
+
+**Release check (both deploy jobs, production and staging).** Cloudflare needs
+up to a few seconds to propagate a deployment. `scripts/release/wait-release.mjs`
+polls `/api/health` with a growing delay, for at most 60 seconds, until three
+consecutive answers report this commit (`EXPECTED_RELEASE`). Then every smoke
+check runs once: another release, another environment (`EXPECTED_ENVIRONMENT`)
+or an unhealthy answer fails the job and triggers the rollback. An unhealthy
+answer from the new release ends the wait at once.
 
 CI never runs `wrangler deploy` (routes/custom domains), `secret put`,
 `d1 migrations apply` or `d1 execute`.
@@ -59,9 +68,7 @@ CI never runs `wrangler deploy` (routes/custom domains), `secret put`,
 Content flow after the one-time setup below: Boss approval → one signed commit
 to `main` → eligibility check → tests, pinned OG generation, build and static
 checks → `production-content` → Web upload/activation → expected-release smoke
-test. The smoke test first waits, for at most 60 seconds, until the new release
-is served (Cloudflare needs a few seconds to propagate a deployment;
-`scripts/release/wait-release.mjs`), then runs every check once, strictly. A failed or uncertain activation restores the previous Web version.
+test. It uses the same release check as above. A failed or uncertain activation restores the previous Web version.
 GitHub content/audit records remain intact for recovery; rollback does not undo
 editorial decisions or D1 data. Boss itself is never deployed by this path.
 
@@ -180,8 +187,14 @@ key be restored to Boss after an accidental secret loss
 (`wrangler secret put` from stdin, never echoed). Rotation:
 [PRODUCTION-PROVISIONING.md](PRODUCTION-PROVISIONING.md#rotation).
 
-If a content deployment fails, keep the failure visible, fix the cause and use
-the reviewed manual production workflow to retry the committed content. Disable
+### If a deployment fails
+
+Read the failed step first. If the release itself is good (for example a
+network error during the smoke test) and `main` has not moved, re-run only the
+failed job: `gh run rerun <run id> --failed`. It reuses the same commit and
+build, repeats every gate and applies no editorial decision again. Otherwise
+fix the cause and use the reviewed manual production workflow to retry the
+committed content. Disable
 `CF_CONTENT_DEPLOY_ENABLED` to return all news to owner review; disable
 `CF_PRODUCTION_DEPLOY_ENABLED` to stop both paths. Rotate the proof key with
 content automation disabled and establish a new reviewed production baseline

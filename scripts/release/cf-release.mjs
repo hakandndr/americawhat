@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Release logic for .github/workflows/deploy-cloudflare.yml and
 // rollback-cloudflare.yml, kept here so it can be tested and run locally.
-// It never contacts Cloudflare: wrangler does that in the workflow.
+// Only token-expiry contacts the Cloudflare API (read-only); wrangler does the
+// rest in the workflow.
 //
 //   node scripts/release/cf-release.mjs plan
 //       Reads GITHUB_EVENT_NAME, GITHUB_REF, INPUT_TARGET, INPUT_CONFIRM and
@@ -18,6 +19,9 @@
 //       Before any upload: the serving Web Worker's /api/health must report the
 //       same applied-migration digests as this release's migrations/ (no D1
 //       API permission needed; see workers/shared/schema.mjs).
+//   node scripts/release/cf-release.mjs token-expiry <label>
+//       Asks Cloudflare when CLOUDFLARE_API_TOKEN expires and prints only the
+//       status and the date (a warning from 21 days before). Never the token or its id.
 //   node scripts/release/cf-release.mjs simulate
 //       Prints the plan for every trigger combination (no I/O beyond reading configs).
 
@@ -235,6 +239,27 @@ function setOutputs(values) {
   console.log(lines.join('\n'));
 }
 
+/** One line with the status and expiry date of the CI token; nothing that identifies it. */
+export async function tokenExpiry(label, { CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ACCOUNT_ID: account }, { fetchImpl = fetch, now = Date.now() } = {}) {
+  const name = `Cloudflare CI token (${String(label).replace(/[^\w-]/g, '')})`;
+  if (!token) return `${name}: not available here`;
+  // A user token and an account token are verified at different endpoints.
+  for (const scope of ['user', ...(account ? [`accounts/${account}`] : [])]) {
+    try {
+      const res = await fetchImpl(`https://api.cloudflare.com/client/v4/${scope}/tokens/verify`, {
+        headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10000),
+      });
+      const result = (await res.json()).result;
+      if (!res.ok || !result || !/^[a-z]+$/.test(result.status || '')) continue;
+      const expires = Date.parse(result.expires_on || '');
+      if (Number.isNaN(expires)) return `${name}: ${result.status}, no expiry date reported`;
+      const days = Math.floor((expires - now) / 86400000);
+      return `${days <= 21 ? '::warning::' : ''}${name}: ${result.status}, expires ${new Date(expires).toISOString().slice(0, 10)} (${days} days)`;
+    } catch { /* try the other endpoint; an unreadable date never stops a release */ }
+  }
+  return `${name}: expiry date could not be read`;
+}
+
 async function main(argv) {
   const [command, ...args] = argv;
   if (command === 'plan') {
@@ -330,6 +355,12 @@ async function main(argv) {
     for (const e of errors) console.error(e);
     console.log(JSON.stringify({ ok: errors.length === 0, errors: errors.length }));
     return errors.length ? 1 : 0;
+  }
+  if (command === 'token-expiry') {
+    const line = await tokenExpiry(args[0] || 'token', process.env);
+    console.log(line);
+    if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${line.replace(/^::\w+::/, '')}\n\n`);
+    return 0;
   }
   if (command === 'simulate') {
     const cases = [

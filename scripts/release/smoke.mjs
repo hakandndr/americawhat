@@ -7,13 +7,18 @@
 //
 // With EXPECTED_RELEASE set, the checks start only once that release is served
 // (bounded wait, wait-release.mjs); the release check below stays strict.
+// EXPECTED_ENVIRONMENT (production by default, or staging) must match too.
 
-import { waitForRelease } from './wait-release.mjs';
+import { WAIT, waitForRelease } from './wait-release.mjs';
 
 const base = (process.argv[2] || '').replace(/\/$/, '');
 const write = process.argv.includes('--write');
 if (!/^https:\/\//.test(base)) { console.error('usage: smoke.mjs <https://origin> [--write]'); process.exit(2); }
 if (write && /(^|\.)americawhat\.com$/.test(new URL(base).hostname)) { console.error('--write is refused on the production hostname'); process.exit(2); }
+
+const expectedRelease = process.env.EXPECTED_RELEASE || '';
+const expectedEnvironment = process.env.EXPECTED_ENVIRONMENT || 'production';
+if (!['production', 'staging'].includes(expectedEnvironment)) { console.error('EXPECTED_ENVIRONMENT must be production or staging'); process.exit(2); }
 
 const results = [];
 async function check(name, fn) {
@@ -21,8 +26,10 @@ async function check(name, fn) {
 }
 const get = (p, init = {}) => fetch(`${base}${p}`, { redirect: 'manual', ...init });
 
-if (process.env.EXPECTED_RELEASE) {
-  const waited = await waitForRelease(base, process.env.EXPECTED_RELEASE, { log: console.log });
+if (expectedRelease) {
+  // RELEASE_WAIT_MS can only shorten the wait (tests); it never extends it.
+  const timeoutMs = Math.min(Number(process.env.RELEASE_WAIT_MS) || WAIT.timeoutMs, WAIT.timeoutMs);
+  const waited = await waitForRelease(base, expectedRelease, { log: console.log, timeoutMs });
   console.log(`${waited.ok ? 'release is serving' : 'release is NOT confirmed'} after ${waited.attempts} health request(s): ${waited.last}`);
 }
 
@@ -40,10 +47,10 @@ await check('security headers', async () => {
   return missing.length === 0 || `missing ${missing.join(',')}`;
 });
 await check('health ok', async () => { const r = await get('/api/health'); const j = await r.json(); return (r.status === 200 && j.status === 'ok') || JSON.stringify(j.checks); });
-if (process.env.EXPECTED_RELEASE) await check('expected production release is serving', async () => {
+if (expectedRelease) await check(`expected ${expectedEnvironment} release is serving`, async () => {
   const r = await get('/api/health', { cache: 'no-store' });
   const j = await r.json();
-  return r.status === 200 && j.environment === 'production' && j.release === process.env.EXPECTED_RELEASE || `unexpected release ${j.release}`;
+  return r.status === 200 && j.environment === expectedEnvironment && j.release === expectedRelease || `unexpected release ${j.release} (${j.environment})`;
 });
 await check('GET never writes (vote.php GET -> 405, log_df GET -> 204)', async () => {
   const a = await get('/analytics/vote.php?id=aw-0001&reaction=wat');
