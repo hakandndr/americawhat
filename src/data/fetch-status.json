@@ -1,23 +1,23 @@
 {
-  "finishedAt": "2027-01-01T21:14:03.443Z",
+  "finishedAt": "2027-01-02T08:56:40.126Z",
   "sourcesChecked": 14,
   "totals": {
-    "fetched": 1237,
-    "added": 4,
-    "excluded": 10,
-    "duplicate": 1207,
-    "lowScore": 16
+    "fetched": 1247,
+    "added": 1,
+    "excluded": 9,
+    "duplicate": 1229,
+    "lowScore": 8
   },
-  "pendingAfter": 607,
+  "pendingAfter": 608,
   "sources": [
     {
       "name": "Google News — Florida Man",
       "ok": true,
       "fetched": 100,
-      "added": 3,
-      "excluded": 4,
-      "duplicate": 91,
-      "lowScore": 2
+      "added": 1,
+      "excluded": 2,
+      "duplicate": 96,
+      "lowScore": 1
     },
     {
       "name": "Google News — HOA & Housing",
@@ -33,17 +33,17 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 0,
-      "duplicate": 100,
+      "excluded": 1,
+      "duplicate": 99,
       "lowScore": 0
     },
     {
       "name": "Google News — Only in America",
       "ok": true,
-      "fetched": 33,
+      "fetched": 43,
       "added": 0,
-      "excluded": 0,
-      "duplicate": 33,
+      "excluded": 3,
+      "duplicate": 40,
       "lowScore": 0
     },
     {
@@ -52,15 +52,15 @@
       "fetched": 79,
       "added": 0,
       "excluded": 0,
-      "duplicate": 78,
-      "lowScore": 1
+      "duplicate": 79,
+      "lowScore": 0
     },
     {
       "name": "Google News — Weird",
       "ok": true,
       "fetched": 100,
-      "added": 1,
-      "excluded": 0,
+      "added": 0,
+      "excluded": 1,
       "duplicate": 99,
       "lowScore": 0
     },
@@ -78,8 +78,8 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 99,
+      "excluded": 0,
+      "duplicate": 100,
       "lowScore": 0
     },
     {
@@ -96,18 +96,18 @@
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 2,
-      "duplicate": 97,
-      "lowScore": 1
+      "excluded": 0,
+      "duplicate": 100,
+      "lowScore": 0
     },
     {
       "name": "Google News — Only-in-America Oddities",
       "ok": true,
       "fetched": 100,
       "added": 0,
-      "excluded": 1,
-      "duplicate": 95,
-      "lowScore": 4
+      "excluded": 0,
+      "duplicate": 94,
+      "lowScore": 6
     },
     {
       "name": "Google News — Absurd Fines",
@@ -124,8 +124,8 @@
       "fetched": 100,
       "added": 0,
       "excluded": 0,
-      "duplicate": 94,
-      "lowScore": 6
+      "duplicate": 100,
+      "lowScore": 0
     },
     {
       "name": "Google News — Odd Thefts",
@@ -133,8 +133,8 @@
       "fetched": 100,
       "added": 0,
       "excluded": 1,
-      "duplicate": 97,
-      "lowScore": 2
+      "duplicate": 98,
+      "lowScore": 1
     }
   ]
 }
