@@ -4,6 +4,11 @@
 // sends one reaction and one page view, which is acceptable on staging only.
 //
 //   node scripts/release/smoke.mjs https://americawhat-web-staging.hakan-c89.workers.dev [--write]
+//
+// With EXPECTED_RELEASE set, the checks start only once that release is served
+// (bounded wait, wait-release.mjs); the release check below stays strict.
+
+import { waitForRelease } from './wait-release.mjs';
 
 const base = (process.argv[2] || '').replace(/\/$/, '');
 const write = process.argv.includes('--write');
@@ -15,6 +20,11 @@ async function check(name, fn) {
   try { const r = await fn(); results.push([r === true ? 'PASS' : `FAIL ${r}`, name]); } catch (e) { results.push([`FAIL ${e.message}`, name]); }
 }
 const get = (p, init = {}) => fetch(`${base}${p}`, { redirect: 'manual', ...init });
+
+if (process.env.EXPECTED_RELEASE) {
+  const waited = await waitForRelease(base, process.env.EXPECTED_RELEASE, { log: console.log });
+  console.log(`${waited.ok ? 'release is serving' : 'release is NOT confirmed'} after ${waited.attempts} health request(s): ${waited.last}`);
+}
 
 await check('home 200 html', async () => { const r = await get('/'); return r.status === 200 && (r.headers.get('content-type') || '').includes('text/html') || r.status; });
 await check('item page 200', async () => { const html = await (await get('/')).text(); const m = /href="(\/item\/[^"]+\/)"/.exec(html); const r = await get(m[1]); return r.status === 200 || r.status; });

@@ -15,7 +15,7 @@ docs baseline: `/api/health` → `release` must equal `origin/main`). Update the
 | D1 | `americawhat-app-production` `3097933b-4feb-4e50-bb59-760fd06a640e`, `americawhat-analytics-production` `1012183d-96cd-4d7f-8e93-ca247ca43589` (WNAM, migration 0001 each) |
 | Analytics | 1,083 legacy events (Hostinger log S1, imported idempotently; ledger 1,084 incl. 1 line without a page) + native page views since cutover (30 at 20:50 UTC; collection re-verified after the release) |
 | Reactions | S1 baseline **applied** through Boss: 1 import (`baseline`, 14 items, +19 votes); live votes are added on top (21 in total at the time of writing) |
-| Content | 130 published stories (aw-0141 live with its OG image after the automatic content deploy), 29 pending candidates (Boss shows the live count beside Published); 125 approved OG images (frozen archive, 124 stories + default); stories approved later (aw-0136 onward) get their image from the pinned renderer at release (`gen-og.py --missing`); the RSS fetch keeps adding candidates three times a day |
+| Content | 170 published stories and an empty review queue after the 2027-01-02 weekly review (commit 8416dbe: 30 approvals, 578 rejections; Boss shows the live counts); 125 approved OG images (frozen archive, 124 stories + default); stories approved later (aw-0136 onward) get their image from the pinned renderer at release (`gen-og.py --missing`); the RSS fetch keeps adding candidates three times a day |
 | HTTPS | Cloudflare certificates on all three hostnames; `http://` → 301 `https://` |
 
 Fixed after cutover (both live): Boss form POSTs were refused as
@@ -34,6 +34,12 @@ verification CNAME and `ftp` — all DNS-only and unchanged (checked with
 `scripts/release/dns-compare.mjs`). Details: [DNS-READINESS.md](DNS-READINESS.md).
 
 ## CI/CD
+
+Deploy run 53278294986 (2027-01-02, 8416dbe) rolled a good content release back
+once: the smoke test read `/api/health` about 1.5 s after activation, before
+Cloudflare had propagated it. The re-run of the same signed commit went live;
+the smoke test now waits, bounded, for the expected release
+([DEPLOYMENT.md](DEPLOYMENT.md)).
 
 Live since release 8a9cf35 (PR #12): the compact Boss workspace (grouped
 fixed sidebar with counts and quick links; viewport-fitted Weekly review with a
