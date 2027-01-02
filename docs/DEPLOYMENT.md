@@ -59,7 +59,9 @@ CI never runs `wrangler deploy` (routes/custom domains), `secret put`,
 Content flow after the one-time setup below: Boss approval → one signed commit
 to `main` → eligibility check → tests, pinned OG generation, build and static
 checks → `production-content` → Web upload/activation → expected-release smoke
-test. A failed or uncertain activation restores the previous Web version.
+test. The smoke test first waits, for at most 60 seconds, until the new release
+is served (Cloudflare needs a few seconds to propagate a deployment;
+`scripts/release/wait-release.mjs`), then runs every check once, strictly. A failed or uncertain activation restores the previous Web version.
 GitHub content/audit records remain intact for recovery; rollback does not undo
 editorial decisions or D1 data. Boss itself is never deployed by this path.
 
