@@ -1,20 +1,21 @@
 # americawhat — current state
 
-Single source of truth for what is live. Verified 2026-10-16 (content release 03e6c1b, then the final owner-approved
-docs baseline: `/api/health` → `release` must equal `origin/main`). Update the tables in place when something changes.
+Single source of truth for what is live. Verified 2027-01-02. The live release is always the `release` field of
+`https://americawhat.com/api/health`; it is the baseline for automatic content. Update the tables in place when something
+changes, in the same PR as the code (a later docs-only commit would need another owner-approved baseline).
 
 ## Production (Cloudflare Workers, live since 2026-10-16 04:02 UTC)
 
 | Item | Value |
 |---|---|
-| Source | `main` @ the merge commit of the documentation PR that follows 03e6c1b (code = 2ef6a57), deployed as the **final owner-approved baseline** (manual `production` run; version ids in its Actions summary). Before it: signed Boss content 03e6c1b (aw-0141) deployed automatically to Web by run 38969184397 (`production-content`, no approval) over baseline 224a1ae (run 38968358107) |
-| Site | https://americawhat.com and https://www.americawhat.com → Worker `americawhat-web-production`, version from the baseline run (`npx wrangler deployments status --env production --config workers/web/wrangler.jsonc`); binding `DNDR_COLLECTOR` → `dndr-collector#ProducerApi` (`prd_americawhat_native`), cron `*/15 * * * *` (DNDR outbox recovery) |
-| Boss | https://boss.americawhat.com → Worker `americawhat-boss-production`, version from the baseline run (secrets inherited, incl. `BOSS_CONTENT_SIGNING_KEY`), behind Cloudflare Access (team `dndrnet`, `hakan@dndr.net` only; AUD `6b54c079…a224fe`) |
-| Previous versions (rollback) | Web `f7b6d7be-7c53-43c5-9607-71cf4d45ef96` (content 03e6c1b), Boss `9b5217b0-7a13-4afe-96f7-53d9d286d355` (224a1ae, signing key); before that Web `d2d22121…` (224a1ae), Boss `8007211d…` (2ef6a57 + signing key); before that Web `2c785866…`, Boss `ca9420f0…` (2ef6a57); Web `a1190c3c-bf76-45c4-ade3-ee67b9244158`, Boss `92a81be7-9187-4dcc-9844-53c9b09205e0` (release 8a9cf35); before that Web `55912dc3…`, Boss `187c1ab2…` (09c90da) |
-| Health | `/api/health`: status ok, environment production, release 03e6c1b, `app_db`, `analytics_db`, `reaction_secret`, `schema_app`, `schema_analytics` all ok |
+| Source | `main`. Content 8416dbe (30 stories, run 53278294986) went live on 2027-01-02 without approval over baseline 5f610ee; the next owner-approved baseline is the release-verification maintenance that follows it (Web + Boss). Code is otherwise that of 2ef6a57 |
+| Site | https://americawhat.com and https://www.americawhat.com → Worker `americawhat-web-production` (serving version: `npx wrangler deployments status --env production --config workers/web/wrangler.jsonc`); binding `DNDR_COLLECTOR` → `dndr-collector#ProducerApi` (`prd_americawhat_native`), cron `*/15 * * * *` (DNDR outbox recovery) |
+| Boss | https://boss.americawhat.com → Worker `americawhat-boss-production` (secrets inherited, incl. `BOSS_CONTENT_SIGNING_KEY`), behind Cloudflare Access (team `dndrnet`, `hakan@dndr.net` only; AUD `6b54c079…a224fe`) |
+| Versions before the 2027-01-02 maintenance release (rollback) | Web `511db5a9-0f29-4100-b13f-9d797a80cc6b` (content 8416dbe, 170 stories), Boss `73e5e0d5-526d-41bc-8600-833f3c6eecce` (5f610ee, signing key). Before that Web `b9b221ee-8bb6-45f2-8bbc-0fc329772bef` (content c51c647, 140 stories). Boss versions before `8007211d…` lack the signing key. Every run's summary lists its previous and new ids |
+| Health | `/api/health`: status ok, environment production, `app_db`, `analytics_db`, `reaction_secret`, `schema_app`, `schema_analytics` all ok |
 | D1 | `americawhat-app-production` `3097933b-4feb-4e50-bb59-760fd06a640e`, `americawhat-analytics-production` `1012183d-96cd-4d7f-8e93-ca247ca43589` (WNAM, migration 0001 each) |
-| Analytics | 1,083 legacy events (Hostinger log S1, imported idempotently; ledger 1,084 incl. 1 line without a page) + native page views since cutover (30 at 20:50 UTC; collection re-verified after the release) |
-| Reactions | S1 baseline **applied** through Boss: 1 import (`baseline`, 14 items, +19 votes); live votes are added on top (21 in total at the time of writing) |
+| Analytics | 1,083 legacy events (Hostinger log S1, imported idempotently) + 937 native page views from cutover to 2027-01-02 (125 human views in the last 7 days) |
+| Reactions | S1 baseline applied through Boss (1 import, 14 items, +19 votes); live votes are added on top |
 | Content | 170 published stories and an empty review queue after the 2027-01-02 weekly review (commit 8416dbe: 30 approvals, 578 rejections; Boss shows the live counts); 125 approved OG images (frozen archive, 124 stories + default); stories approved later (aw-0136 onward) get their image from the pinned renderer at release (`gen-og.py --missing`); the RSS fetch keeps adding candidates three times a day |
 | HTTPS | Cloudflare certificates on all three hostnames; `http://` → 301 `https://` |
 
@@ -35,11 +36,12 @@ verification CNAME and `ftp` — all DNS-only and unchanged (checked with
 
 ## CI/CD
 
-Deploy run 53278294986 (2027-01-02, 8416dbe) rolled a good content release back
-once: the smoke test read `/api/health` about 1.5 s after activation, before
-Cloudflare had propagated it. The re-run of the same signed commit went live;
-the smoke test now waits, bounded, for the expected release
-([DEPLOYMENT.md](DEPLOYMENT.md)).
+Release check: after activation both deploy jobs wait, for at most 60 seconds,
+until `/api/health` reports the exact release and then require that release and
+the target environment; anything else restores the previous versions. Reason:
+run 53278294986 (2027-01-02) rolled a good content release back because the
+check ran about 1.5 s after activation, before Cloudflare had propagated it
+([DEPLOYMENT.md](DEPLOYMENT.md#if-a-deployment-fails)).
 
 Live since release 8a9cf35 (PR #12): the compact Boss workspace (grouped
 fixed sidebar with counts and quick links; viewport-fitted Weekly review with a
@@ -49,15 +51,18 @@ story column with live URLs; Reactions search/sort; full Analytics).
 | Feature | State |
 |---|---|
 | Boss redesign (PR #12) | **Live** — 8a9cf35 |
-| Automatic Web-only deploy of signed Boss content (`production-content`) | **Live** since 2026-10-16 21:26 UTC: Environment `production-content` (branch `main` only, no reviewer, admin bypass off) with its own Web-only token (owner-created, expiring); Ed25519 proof key in production Boss only, `BOSS_CONTENT_PUBLIC_KEY` and `CF_CONTENT_DEPLOY_ENABLED=true` set. Accepted live with aw-0141 (run 38969184397: `content_deploy` ok, `deploy` skipped, 0 approvals). Ready again after the final docs baseline. Any non-content commit since the live release (docs included) sends the next news to `production` review until a new baseline ([DEPLOYMENT.md](DEPLOYMENT.md#operating-automatic-content)) |
-| DNDR forwarding (`prd_americawhat_native`) | **Live** since 2ef6a57 (2026-10-16 20:52 UTC). DNDR registry rows applied and read back (owner-approved); two-sided check: one visit, same `event_uid` and path in both systems, counted once, no other site changed. Outbox recovery cron `*/15`. Cutover gap: Open items 4 |
+| Automatic Web-only deploy of signed Boss content (`production-content`) | **Live** since 2026-10-16 21:26 UTC: Environment `production-content` (branch `main` only, no reviewer, admin bypass off) with its own Web-only token (owner-created, expiring); Ed25519 proof key in production Boss only, `BOSS_CONTENT_PUBLIC_KEY` and `CF_CONTENT_DEPLOY_ENABLED=true` set. Used for aw-0141 (2026-10-16), 10 stories (2026-11-06) and 30 stories (2027-01-02). Any non-content commit since the live release (docs included) sends the next news to `production` review until a new baseline ([DEPLOYMENT.md](DEPLOYMENT.md#operating-automatic-content)) |
+| DNDR forwarding (`prd_americawhat_native`) | **Live** since 2ef6a57 (2026-10-16 20:52 UTC). DNDR registry rows applied and read back (owner-approved); two-sided check: one visit, same `event_uid` and path in both systems, counted once, no other site changed. Outbox recovery cron `*/15`. Cutover gap: Open items 3 |
 
 - `ci.yml`: tests and builds every push except `main` and every PR; no secrets.
 - `deploy-cloudflare.yml`: on push to `main` (site/Worker paths) or manual;
   `CF_PRODUCTION_DEPLOY_ENABLED=true`; deploy job runs in the `production`
   Environment (required reviewer `hakandndr`, branch `main`, admin bypass off)
   with a per-Worker Editor token; schema gate before upload; smoke test and
-  automatic rollback after activation. Proven by three owner-approved runs.
+  automatic rollback after activation. Both deploy jobs print the expiry date
+  of their Cloudflare token (never the token) in the run summary.
+- All GitHub-owned actions are pinned to commits of their Node.js 24 releases
+  (2027-01-02); the project itself builds with Node.js 22.
 - `rollback-cloudflare.yml`: manual, one Worker back to a version UUID.
 - `fetch.yml`: RSS candidates at 02:00, 14:00, 20:00 UTC.
 - `deploy.yml`: the retired Hostinger FTP deploy (refuses to run).
@@ -67,20 +72,20 @@ Details: [DEPLOYMENT.md](DEPLOYMENT.md).
 
 `americawhat-web-staging` (`754be640…`) and `americawhat-boss-staging`
 (`17aa89e2…`) run release **ae09988** — older than production: they lack the
-Boss POST and Analytics fixes. Staging D1 `a3c9ff1f…` / `306b9ee6…`, staging
+Boss POST and Analytics fixes. The staging Boss GitHub PAT expired 2026-11-14,
+so staging Boss cannot commit until it gets a new one. Staging D1 `a3c9ff1f…` / `306b9ee6…`, staging
 Access app, staging content repository `hakandndr/americawhat-staging-content`.
 
 ## Open items (owner unless noted)
 
 | Priority | Item | When |
 |---|---|---|
-| 1 | Weekly review in Boss (live since 09c90da: red pending count and neutral published count in the navigation, records vs story cards, Expand/Collapse all, "Select prepared drafts" with a visible "N drafts selected ✓", live Approve/Reject/Skip counts, confirmation preview before the one-commit apply). 4 prepared drafts were published (aw-0136…aw-0139); 26 candidates remain, 1 with a drafted comment (Washington HOA fences — needs "allow aggregator link") | owner |
+| 1 | **Credential expiry.** Production Boss GitHub PAT: created by 2026-10-16 for at most 90 days, so it ends **by 2027-01-14**; the exact date is on Boss → Health. Without it Boss can neither read the queue nor publish. Cloudflare CI tokens: stored 2026-10-16 (`production` 03:14, `staging` 03:16, `production-content` 21:16 UTC); each deploy run prints its token's date. Staging PAT: expired 2026-11-14. Steps: [PRODUCTION-PROVISIONING.md](PRODUCTION-PROVISIONING.md#rotation); keep the encrypted backup of `BOSS_CONTENT_SIGNING_KEY` | now |
 | — | S2 reconciliation: **waived** by the owner 2026-10-15; reminder task disabled; S1 stays the last legacy import | closed |
 | — | Staging sync to the production code: deferred to a separate session (approval needed) | deferred |
-| 2 | 30-day observation; then retire Hostinger web files, delete the FTP secrets, revoke the old Hostinger Boss credential (e-mail stays) | until 2026-11-15, then separate approval |
-| 3 | Credential expiry: note and rotate the Boss GitHub PAT (≤90 days) and the three Cloudflare CI tokens (`production`, `production-content`, `staging`); keep the encrypted backup of `BOSS_CONTENT_SIGNING_KEY` ([PRODUCTION-PROVISIONING.md](PRODUCTION-PROVISIONING.md#rotation)) | track dates in the owner's vault |
-| 4 | DNDR cutover gap: native rows stored 2026-10-16 04:03–20:46 UTC (30; forwarding live since 20:52) are not in DNDR. Fill only through an owner-approved DNDR history import keyed on `event_uid` (DNDR dates `recordPage` events on receipt, so no replay) | owner decision |
-| 5 | Privacy page "~90 days" wording vs. manual-only retention; 3 real visitor rows / 2 votes in staging (delete or keep) | owner decision |
+| 2 | Hostinger web retirement: the 30-day observation ended 2026-11-15. Retire the web files, delete the FTP secrets, revoke the old Hostinger Boss credential (e-mail stays) | separate owner approval |
+| 3 | DNDR cutover gap: native rows stored 2026-10-16 04:03–20:46 UTC (30; forwarding live since 20:52) are not in DNDR. Fill only through an owner-approved DNDR history import keyed on `event_uid` (DNDR dates `recordPage` events on receipt, so no replay) | owner decision |
+| 4 | Privacy page "~90 days" wording vs. manual-only retention; 3 real visitor rows / 2 votes in staging (delete or keep) | owner decision |
 
 ## Backups and rollback anchors
 
@@ -90,4 +95,4 @@ Access app, staging content repository `hakandndr/americawhat-staging-content`.
   (`aw_panel_log.txt` SHA-256 `EA4894DB…F6084C`, `aw_votes.json` `55F0C0E0…0955AE`).
 - Git tag `hostinger-final` → `36e1c9b` (last Hostinger-deployed `main`).
 - Branch `backup/cloudflare-staging-2026-10-15` (release branch history; CI-only pushes).
-- Hostinger web hosting is untouched and can serve again ([POST-CUTOVER.md](POST-CUTOVER.md#rollback-to-hostinger)).
+- Hostinger web hosting was left untouched at cutover and can serve again until it is retired ([POST-CUTOVER.md](POST-CUTOVER.md#rollback-to-hostinger)).
